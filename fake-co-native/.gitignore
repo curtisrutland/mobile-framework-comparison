@@ -1,0 +1,30 @@
+# Xcode build output
+build/
+DerivedData/
+
+# User-specific Xcode state (the .xcodeproj itself is committed; only per-user
+# files inside it are ignored).
+*.xcuserstate
+xcuserdata/
+**/xcuserdata/
+**/*.xcuserdatad/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Package.resolved
+
+# CocoaPods (not currently used, ignore preemptively)
+Pods/
+Podfile.lock
+
+# Build artifacts / signing
+*.dSYM/
+*.dSYM.zip
+*.ipa
+*.app
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo

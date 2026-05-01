@@ -1,0 +1,70 @@
+# .NET / MAUI build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# Build / publish artifacts
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Pp]ublish/
+PublishScripts/
+
+# MSBuild + ASP.NET output
+*.binlog
+*.tlog
+publish/
+*.[Pp]ublish.xml
+*.azurePubxml
+
+# iOS / MacCatalyst signing artifacts
+*.dSYM/
+*.dSYM.zip
+*.ipa
+*.app
+
+# Android signing artifacts
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Temporary / local
+*.cache
+*.[Cc]ache
+*.tmp
+*.swp
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- FakeCo brand palette. Source: Claude Design "FakeCo Directory" -
+         oklch values translated to hex for XAML compatibility. -->
+    <Color x:Key="FcIndigo">#5e4dcd</Color>
+    <Color x:Key="FcIndigoDark">#3d2da3</Color>
+    <Color x:Key="FcIndigoSoft">#e8e5f5</Color>
+    <Color x:Key="FcInk">#1f1d24</Color>
+    <Color x:Key="FcInk2">#5d5b65</Color>
+    <Color x:Key="FcInk3">#8c8a93</Color>
+    <Color x:Key="FcLine">#e6e5ea</Color>
+    <Color x:Key="FcLine2">#f1f1f3</Color>
+    <Color x:Key="FcBg">#fafafb</Color>
+    <Color x:Key="FcCard">#ffffff</Color>
+    <Color x:Key="FcOk">#4ea072</Color>
+    <Color x:Key="FcOkSoft">#dcefe0</Color>
+    <Color x:Key="FcOffline">#bcbac0</Color>
+
+    <!-- Required by the default Styles.xaml that ships with the template -->
+    <Color x:Key="Primary">#5e4dcd</Color>
+    <Color x:Key="PrimaryDark">#3d2da3</Color>
+    <Color x:Key="PrimaryDarkText">#242424</Color>
+    <Color x:Key="Secondary">#5d5b65</Color>
+    <Color x:Key="SecondaryDarkText">#1f1d24</Color>
+    <Color x:Key="Tertiary">#e6e5ea</Color>
+
+    <Color x:Key="White">#ffffff</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="Magenta">#D600AA</Color>
+    <Color x:Key="MidnightBlue">#190649</Color>
+    <Color x:Key="OffBlack">#1f1f1f</Color>
+
+    <Color x:Key="Gray100">#E1E1E1</Color>
+    <Color x:Key="Gray200">#C8C8C8</Color>
+    <Color x:Key="Gray300">#ACACAC</Color>
+    <Color x:Key="Gray400">#919191</Color>
+    <Color x:Key="Gray500">#6E6E6E</Color>
+    <Color x:Key="Gray600">#404040</Color>
+    <Color x:Key="Gray900">#212121</Color>
+    <Color x:Key="Gray950">#141414</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}" />
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}" />
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}" />
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}" />
+
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}" />
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}" />
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}" />
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}" />
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}" />
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}" />
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}" />
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}" />
+
+</ResourceDictionary>

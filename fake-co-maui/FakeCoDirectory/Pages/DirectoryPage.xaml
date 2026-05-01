@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FakeCoDirectory.Pages"
+             xmlns:m="clr-namespace:FakeCoDirectory.Models"
+             xmlns:c="clr-namespace:FakeCoDirectory.Controls"
+             xmlns:cv="clr-namespace:FakeCoDirectory.Converters"
+             x:Class="FakeCoDirectory.Pages.DirectoryPage"
+             x:DataType="vm:DirectoryViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource FcBg}">
+
+    <ContentPage.Resources>
+        <cv:HueToColorConverter x:Key="HueColor" />
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Spacing="0" Padding="0,16,0,24">
+
+                <!-- Header -->
+                <Grid Padding="20,0,20,14" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <VerticalStackLayout>
+                        <Label Text="FAKECO · 1,248 PEOPLE"
+                               FontSize="12" FontAttributes="Bold"
+                               CharacterSpacing="0.4"
+                               TextColor="{StaticResource FcInk3}" />
+                        <Label Text="Directory"
+                               FontSize="28" FontAttributes="Bold"
+                               TextColor="{StaticResource FcInk}"
+                               Margin="0,2,0,0" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1"
+                            WidthRequest="38" HeightRequest="38"
+                            StrokeShape="RoundRectangle 19"
+                            Stroke="{StaticResource FcLine}"
+                            BackgroundColor="{StaticResource FcCard}"
+                            Padding="0">
+                        <Label Text="⊞" FontSize="16"
+                               TextColor="{StaticResource FcInk2}"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- Search -->
+                <Border Margin="20,0"
+                        Stroke="{StaticResource FcLine}"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="{StaticResource FcCard}"
+                        Padding="12,4">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                        <Label Text="🔍" FontSize="14"
+                               TextColor="{StaticResource FcInk3}"
+                               VerticalTextAlignment="Center" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding Query, Mode=TwoWay}"
+                               Placeholder="Search name, role, team"
+                               PlaceholderColor="{StaticResource FcInk3}"
+                               TextColor="{StaticResource FcInk}"
+                               FontSize="15"
+                               BackgroundColor="Transparent" />
+                        <Label Grid.Column="2" Text="≡" FontSize="18"
+                               TextColor="{StaticResource FcInk3}"
+                               VerticalTextAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Team chips: a horizontal CollectionView scrolls itself; do NOT
+                     wrap it in a ScrollView (that gives it infinite height and the
+                     chip Borders stretch to fill the screen). -->
+                <CollectionView ItemsSource="{Binding TeamChips}"
+                                SelectionMode="Single"
+                                SelectedItem="{Binding ActiveTeam, Mode=TwoWay}"
+                                Margin="20,12,0,14"
+                                HeightRequest="40"
+                                HorizontalScrollBarVisibility="Never">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="6" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Border StrokeShape="RoundRectangle 999"
+                                    Stroke="{StaticResource FcLine}"
+                                    BackgroundColor="{StaticResource FcCard}"
+                                    Padding="13,7"
+                                    VerticalOptions="Center">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal" />
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="{StaticResource FcInk}" />
+                                                <Setter Property="Stroke" Value="{StaticResource FcInk}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Label Text="{Binding .}"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource FcInk2}"
+                                       VerticalTextAlignment="Center" />
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Stat strip -->
+                <Grid Padding="20,0,20,16" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Border Grid.Column="0"
+                            BackgroundColor="{StaticResource FcIndigoSoft}"
+                            Stroke="Transparent"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,10">
+                        <VerticalStackLayout>
+                            <Label Text="ON NOW" FontSize="11" FontAttributes="Bold"
+                                   TextColor="{StaticResource FcIndigo}" />
+                            <Label Text="{Binding OnlineCount}" FontSize="20" FontAttributes="Bold"
+                                   TextColor="{StaticResource FcIndigo}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1"
+                            BackgroundColor="{StaticResource FcCard}"
+                            Stroke="{StaticResource FcLine}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,10">
+                        <VerticalStackLayout>
+                            <Label Text="IN YOUR TEAM" FontSize="11" FontAttributes="Bold"
+                                   TextColor="{StaticResource FcInk3}" />
+                            <Label Text="34" FontSize="20" FontAttributes="Bold"
+                                   TextColor="{StaticResource FcInk}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2"
+                            BackgroundColor="{StaticResource FcCard}"
+                            Stroke="{StaticResource FcLine}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,10">
+                        <VerticalStackLayout>
+                            <Label Text="NEW THIS Q" FontSize="11" FontAttributes="Bold"
+                                   TextColor="{StaticResource FcInk3}" />
+                            <Label Text="12" FontSize="20" FontAttributes="Bold"
+                                   TextColor="{StaticResource FcInk}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Grouped list + section index rail.
+                     Use BindableLayout (no virtualization) instead of CollectionView
+                     because a CollectionView nested inside a ScrollView cannot
+                     measure itself. The dataset is small enough that this is fine. -->
+                <Grid ColumnDefinitions="*,Auto" Padding="0">
+
+                    <VerticalStackLayout Grid.Column="0" Margin="20,0"
+                                         BindableLayout.ItemsSource="{Binding Groups}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LetterGroup">
+                                <VerticalStackLayout Margin="0,0,0,10">
+                                    <Label Text="{Binding Letter}"
+                                           FontSize="11" FontAttributes="Bold"
+                                           CharacterSpacing="1.2"
+                                           TextColor="{StaticResource FcInk3}"
+                                           Padding="4,4,4,8" />
+                                    <Border BackgroundColor="{StaticResource FcCard}"
+                                            Stroke="{StaticResource FcLine}"
+                                            StrokeShape="RoundRectangle 14"
+                                            Padding="0">
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding .}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="m:Person">
+                                                    <Grid Padding="14,11"
+                                                          ColumnDefinitions="Auto,*,Auto,Auto"
+                                                          ColumnSpacing="12"
+                                                          VerticalOptions="Center">
+                                                        <Grid.GestureRecognizers>
+                                                            <TapGestureRecognizer
+                                                                Command="{Binding OpenCommand, Source={RelativeSource Mode=FindAncestorBindingContext, AncestorType={x:Type vm:DirectoryViewModel}}}"
+                                                                CommandParameter="{Binding .}" />
+                                                        </Grid.GestureRecognizers>
+                                                        <c:Avatar Grid.Column="0"
+                                                                  Name="{Binding Name}"
+                                                                  Initials="{Binding Initials}"
+                                                                  Hue="{Binding Hue}"
+                                                                  Online="{Binding Online}"
+                                                                  Size="42" />
+                                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                                            <Label Text="{Binding Name}"
+                                                                   FontSize="15" FontAttributes="Bold"
+                                                                   TextColor="{StaticResource FcInk}"
+                                                                   LineBreakMode="TailTruncation" />
+                                                            <Label Text="{Binding SubLine}"
+                                                                   FontSize="12"
+                                                                   TextColor="{StaticResource FcInk3}"
+                                                                   LineBreakMode="TailTruncation" />
+                                                        </VerticalStackLayout>
+                                                        <Label Grid.Column="2"
+                                                               Text="{Binding Tz}"
+                                                               FontSize="11"
+                                                               TextColor="{StaticResource FcInk3}"
+                                                               VerticalTextAlignment="Center"
+                                                               Margin="0,0,4,0" />
+                                                        <Label Grid.Column="3"
+                                                               Text="›"
+                                                               FontSize="20"
+                                                               TextColor="{StaticResource FcInk3}"
+                                                               VerticalTextAlignment="Center" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <!-- Section index rail (static, not sticky) -->
+                    <VerticalStackLayout Grid.Column="1"
+                                         Padding="6,4,12,4"
+                                         BindableLayout.ItemsSource="{Binding Alphabet}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RailLetter">
+                                <Label Text="{Binding Letter}"
+                                       FontSize="9.5"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding Color}"
+                                       Opacity="{Binding Opacity}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FakeCoDirectory.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:FakeCoDirectory.Pages"
+    Shell.TabBarBackgroundColor="{StaticResource FcCard}"
+    Shell.TabBarForegroundColor="{StaticResource FcIndigo}"
+    Shell.TabBarTitleColor="{StaticResource FcIndigo}"
+    Shell.TabBarUnselectedColor="{StaticResource FcInk3}"
+    Shell.BackgroundColor="{StaticResource FcBg}"
+    FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <Tab Title="People" Icon="tab_people.png">
+            <ShellContent ContentTemplate="{DataTemplate pages:DirectoryPage}" Route="directory" />
+        </Tab>
+        <Tab Title="Org" Icon="tab_org.png">
+            <ShellContent ContentTemplate="{DataTemplate pages:OrgPage}" Route="org" />
+        </Tab>
+        <Tab Title="You" Icon="tab_you.png">
+            <ShellContent ContentTemplate="{DataTemplate pages:YouPage}" Route="you" />
+        </Tab>
+    </TabBar>
+
+</Shell>

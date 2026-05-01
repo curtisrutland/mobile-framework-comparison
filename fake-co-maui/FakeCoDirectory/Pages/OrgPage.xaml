@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FakeCoDirectory.Pages"
+             xmlns:m="clr-namespace:FakeCoDirectory.Models"
+             xmlns:c="clr-namespace:FakeCoDirectory.Controls"
+             x:Class="FakeCoDirectory.Pages.OrgPage"
+             x:DataType="vm:OrgViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource FcBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="0,16,0,24">
+
+            <VerticalStackLayout Padding="20,0,20,8">
+                <Label Text="ORGANIZATION"
+                       FontSize="12" FontAttributes="Bold"
+                       CharacterSpacing="0.4"
+                       TextColor="{StaticResource FcInk3}" />
+                <Label Text="Teams"
+                       FontSize="28" FontAttributes="Bold"
+                       TextColor="{StaticResource FcInk}"
+                       Margin="0,2,0,0" />
+            </VerticalStackLayout>
+
+            <!-- Hero card -->
+            <Border Margin="20,8,20,14"
+                    BackgroundColor="{StaticResource FcIndigo}"
+                    Stroke="Transparent"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18,18,18,16">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{StaticResource FcIndigo}" Offset="0" />
+                        <GradientStop Color="{StaticResource FcIndigoDark}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Spacing="0">
+                    <Label Text="FAKECO, GLOBALLY"
+                           FontSize="11" FontAttributes="Bold"
+                           CharacterSpacing="0.5"
+                           TextColor="White" Opacity="0.85" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,6,0,0" VerticalOptions="End">
+                        <Label Text="1,248"
+                               FontSize="36" FontAttributes="Bold"
+                               TextColor="White" />
+                        <Label Grid.Column="1"
+                               Text="people · 24 offices"
+                               FontSize="13"
+                               TextColor="White" Opacity="0.85"
+                               VerticalTextAlignment="End"
+                               Margin="0,0,0,6" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="18" Margin="0,14,0,0">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="312" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="online now" FontSize="11" TextColor="White" Opacity="0.8" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="+47" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="this quarter" FontSize="11" TextColor="White" Opacity="0.8" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2">
+                            <Label Text="4.8" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="avg yrs tenure" FontSize="11" TextColor="White" Opacity="0.8" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Headcount by team -->
+            <Label Text="HEADCOUNT BY TEAM"
+                   FontSize="11" FontAttributes="Bold"
+                   CharacterSpacing="1.2"
+                   TextColor="{StaticResource FcInk3}"
+                   Padding="24,0,24,8" />
+            <Border Margin="20,0"
+                    BackgroundColor="{StaticResource FcCard}"
+                    Stroke="{StaticResource FcLine}"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="14,4">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding TeamCounts}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TeamCount">
+                            <Grid ColumnDefinitions="86,*,36"
+                                  ColumnSpacing="12"
+                                  Padding="0,12">
+                                <Label Text="{Binding Team}"
+                                       FontSize="13" FontAttributes="Bold"
+                                       TextColor="{StaticResource FcInk}"
+                                       VerticalTextAlignment="Center" />
+                                <Grid Grid.Column="1" VerticalOptions="Center">
+                                    <Border HeightRequest="8"
+                                            BackgroundColor="{StaticResource FcLine2}"
+                                            Stroke="Transparent"
+                                            StrokeShape="RoundRectangle 4" />
+                                    <Border HeightRequest="8"
+                                            WidthRequest="{Binding BarWidth}"
+                                            BackgroundColor="{Binding Color}"
+                                            Stroke="Transparent"
+                                            StrokeShape="RoundRectangle 4"
+                                            HorizontalOptions="Start" />
+                                </Grid>
+                                <Label Grid.Column="2"
+                                       Text="{Binding Count}"
+                                       FontSize="13" FontAttributes="Bold"
+                                       TextColor="{StaticResource FcInk}"
+                                       HorizontalTextAlignment="End"
+                                       VerticalTextAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Recently joined -->
+            <Label Text="RECENTLY JOINED"
+                   FontSize="11" FontAttributes="Bold"
+                   CharacterSpacing="1.2"
+                   TextColor="{StaticResource FcInk3}"
+                   Padding="24,18,24,8" />
+            <CollectionView ItemsSource="{Binding RecentlyJoined}"
+                            ItemsLayout="HorizontalList"
+                            Margin="20,0"
+                            HeightRequest="146">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:Person">
+                        <Border WidthRequest="130"
+                                BackgroundColor="{StaticResource FcCard}"
+                                Stroke="{StaticResource FcLine}"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding OpenCommand, Source={RelativeSource Mode=FindAncestorBindingContext, AncestorType={x:Type vm:OrgViewModel}}}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="2">
+                                <c:Avatar Name="{Binding Name}"
+                                          Initials="{Binding Initials}"
+                                          Hue="{Binding Hue}"
+                                          Size="44" />
+                                <Label FontSize="13" FontAttributes="Bold"
+                                       TextColor="{StaticResource FcInk}"
+                                       Margin="0,8,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding FirstName}" />
+                                            <Span Text=" " />
+                                            <Span Text="{Binding LastInitial}" />
+                                            <Span Text="." />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding Role}"
+                                       FontSize="11"
+                                       TextColor="{StaticResource FcInk3}"
+                                       LineBreakMode="TailTruncation" />
+                                <Label FontSize="10" FontAttributes="Bold"
+                                       TextColor="{StaticResource FcIndigo}"
+                                       Margin="0,6,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Joined " />
+                                            <Span Text="{Binding Start}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
