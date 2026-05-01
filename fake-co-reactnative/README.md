@@ -1,50 +1,69 @@
-# Welcome to your Expo app 👋
+# fake-co-reactnative
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native / Expo implementation of **FakeCo Directory** — one of three side-by-side ports of the same employee-directory app. See the [repo root README](../README.md) for the comparison context.
 
-## Get started
+## Stack
 
-1. Install dependencies
+- Expo SDK 54 (`expo ~54.0.33`)
+- Expo Router 6 — file-based routing
+- React 19, React Native 0.81
+- TypeScript 5.9
+- New Architecture (`newArchEnabled: true`) and React Compiler (`experiments.reactCompiler: true`) both **on** — don't hand-memoize what the compiler already covers
+- ESLint via `eslint-config-expo` (flat config)
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run
 
 ```bash
-npm run reset-project
+npm install
+npm run ios       # iOS simulator
+npm run android   # Android emulator
+npm run web       # web (react-native-web)
+npm run start     # generic dev server
+npm run lint
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+The native `ios/` and `android/` folders are intentionally **gitignored**. Run via Expo (`expo start`) and the dev client / Expo Go, or use `expo prebuild` if you need to manage them locally.
 
-## Learn more
+## Project layout
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+app/                     Expo Router routes (file = route)
+  _layout.tsx            root Stack
+  (tabs)/_layout.tsx     bottom tabs
+  (tabs)/index.tsx       Directory (People)
+  (tabs)/org.tsx         Org chart
+  (tabs)/you.tsx         You
+  person/[id].tsx        Profile detail
+components/fakeco/       app-specific (Avatar, SectionTitle)
+components/ui/           generic primitives
+constants/fakeco.ts      FakeCo palette (FC.*) — mirrored across all three apps
+constants/theme.ts       light/dark theme bridge for components
+data/people.ts           12-person dataset, teams, hues, "me" — mirrored
+hooks/                   useColorScheme, useThemeColor
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Navigation
 
-## Join the community
+File-based via Expo Router. Typed routes are enabled (`experiments.typedRoutes` in `app.json`), so `router.push("/person/3")` is type-checked.
 
-Join our community of developers creating universal apps.
+- Root **Stack** is in `app/_layout.tsx`.
+- Tabs are a route group at `app/(tabs)/_layout.tsx` — `index` (People), `org`, `you`.
+- Profile detail is **not** a tab; it lives at `app/person/[id].tsx` and is pushed from the Directory and Org screens.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The path alias `@/*` resolves from the project root (see `tsconfig.json`).
+
+## What is shared with the other implementations
+
+These three pieces of state are duplicated across all three apps and **must be kept in sync**:
+
+| Concern | This project | MAUI counterpart | SwiftUI counterpart |
+|---|---|---|---|
+| Palette | `constants/fakeco.ts` (`FC.*`) | `Resources/Styles/Colors.xaml` | `Theme.swift` (`Color.fc*`) |
+| Dataset | `data/people.ts` | `Services/PeopleData.cs` | `PeopleData.swift` |
+| Profile timezone-bar logic | `app/person/[id].tsx` | `Pages/ProfilePage.xaml.cs` | `ProfileView.swift` |
+
+The Profile timezone chart uses a shared `TZ_OFFSETS` table and a fixed reference point: **me-hour = 14, EST**. Reimplement the chart per platform but keep that reference identical.
+
+## Avatar gradients
+
+The original Claude Design handoff used `oklch` gradients for avatar backgrounds. RN doesn't render `oklch` ergonomically, so this app (like the other two) approximates it with a single mid-saturation HSL color driven by the person's `hue` field. When touching avatars, preserve this approximation rather than reintroducing gradient libraries.
